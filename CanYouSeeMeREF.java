@@ -1,15 +1,13 @@
 package com.nightmaremod.entity;
-
 import com.nightmaremod.block.ModBlocks;
 import com.nightmaremod.sound.ModSounds;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
+import net.minecraft.util.Mth; 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Mob; 
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -23,17 +21,16 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
-
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 
 
-public class TheManEntity extends PathfinderMob {
+public class WhyEntity extends PathfinderMob {
 
     private static final EntityDataAccessor<Boolean> ACTIVATED =
             SynchedEntityData.defineId(
-                    TheManEntity.class,
+                    WhyEntity.class,
                     EntityDataSerializers.BOOLEAN
             );
 
@@ -45,7 +42,7 @@ public class TheManEntity extends PathfinderMob {
 
     private int activeTicks = 0;
 
-    private static final int MAX_ACTIVE_TICKS = 20 * 30;
+    private static final int MAX_ACTIVE_TICKS = 20 * 30; 
 
     private Player targetPlayer;
 
@@ -60,7 +57,7 @@ public class TheManEntity extends PathfinderMob {
     private boolean doorwayBehavior = false;
 
 
-    public TheManEntity(
+    public WhyEntity(
             EntityType<? extends PathfinderMob> entityType,
             Level level) {
 
@@ -80,7 +77,6 @@ public class TheManEntity extends PathfinderMob {
     public void setDoorwayBehavior(boolean doorwayBehavior) {
         this.doorwayBehavior = doorwayBehavior;
     }
-
 
     @Override
     protected void defineSynchedData() {
@@ -115,12 +111,7 @@ public class TheManEntity extends PathfinderMob {
 
         super.tick();
 
-        /*
-         * The Man should never remain in the world after sunrise.
-         *
-         * This also protects against a spawn happening right before
-         * dawn and the entity surviving into daytime.
-         */
+       //stop nightime spawns.
         if (!level().isClientSide() && !isNighttime()) {
             discard();
             return;
@@ -129,7 +120,7 @@ public class TheManEntity extends PathfinderMob {
         /*
          * Footsteps are handled on the server so every nearby player
          * can hear the same stomp.
-         */
+         */ 
         if (!level().isClientSide()) {
             handleStomping();
         }
@@ -382,56 +373,42 @@ private void handleStomping() {
                 Float.MAX_VALUE
         );
 
-        disappear();
-    }
-
+        disappear();}
 
     public boolean isActivated() {
         return entityData.get(ACTIVATED);
     }
-
-
     private void buildOverWater() {
 
         if (targetPlayer == null) {
             return;
         }
-
         Vec3 direction =
                 targetPlayer.position()
                         .subtract(position())
                         .normalize();
 
         for (int i = 1; i <= 3; i++) {
-
             int x = Mth.floor(
                     getX() + direction.x * i
             );
-
             int z = Mth.floor(
                     getZ() + direction.z * i
             );
-
             int y = Mth.floor(getY());
-
             BlockPos feetPos =
                     new BlockPos(x, y, z);
-
             BlockPos belowPos =
-                    feetPos.below();
-
+                 feetPos.below();
             if (level().getBlockState(belowPos)
                     .is(Blocks.WATER)) {
-
                 level().setBlock(
                         belowPos,
                         ModBlocks.CORRUPTED_BLOCK
                                 .get()
-                                .defaultBlockState(),
-                        3
+                                .defaultBlockState(), 3
                 );
             }
-
             if (level().getFluidState(feetPos)
                     .is(net.minecraft.tags.FluidTags.WATER)) {
 
@@ -439,8 +416,7 @@ private void handleStomping() {
                         belowPos,
                         ModBlocks.CORRUPTED_BLOCK
                                 .get()
-                                .defaultBlockState(),
-                        3
+                                .defaultBlockState(), 3
                 );
             }
         }
@@ -448,12 +424,15 @@ private void handleStomping() {
 
 
     private void disappear() {
-
         if (!isRemoved()) {
-
             entityData.set(ACTIVATED, false);
 
             discard();
         }
-    }
 }
+}
+
+// Written by Nox of SystemOS.
+//Becuase I know java better than Myth.
+//If this is a serious issue to you then too bad.
+//Just ask.
