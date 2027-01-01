@@ -1,0 +1,110 @@
+
+[stalker_mos]
+	#Allow Stalker MOS ambient stalking and chase events.
+	enabled = true
+	#Require the player to have reached the End after completing the house/iron/Nether progression before Stalker MOS can appear. Location learning begins earlier.
+	require_end_story = true
+	#Earliest Minecraft day on which Stalker MOS can appear.
+	#Range: 1 ~ 1000
+	first_day = 2
+	#Ticks between eligible stalking attempts per player (20 ticks = 1 second).
+	#Range: 200 ~ 240000
+	attempt_interval_ticks = 2400
+	#Base chance [0..1] that an eligible attempt creates a stalking event.
+	#Range: 0.0 ~ 1.0
+	base_chance = 0.24
+	#Number of successful sightings before Stalker MOS may escalate to a direct chase.
+	#Range: 1 ~ 30
+	chase_after_sightings = 3
+	#Allow home-door knocking encounters.
+	door_knocks = true
+	#Chance that an extended door encounter escalates into a forced entry.
+	#Range: 0.0 ~ 1.0
+	door_break_chance = 0.35
+	#Radius in chunks for the torch-destruction sweep during a full chase. 1 means 16 blocks.
+	#Range: 0 ~ 4
+	torch_radius_chunks = 1
+	#Stalker MOS movement speed during the final chase. 0.30 is a steady pursuit; it should not outrun a sprinting player.
+	#Range: 0.2 ~ 0.34
+	chase_speed = 0.34
+	#Damage dealt when Stalker MOS catches the player.
+	#Range: 0.0 ~ 40.0
+	touch_damage = 5.0
+	#Chance that a Watcher encounter is a cardboard cutout instead of live Stalker MOS.
+	#Range: 0.0 ~ 1.0
+	cardboard_chance = 0.18
+	#Chance that a live watcher uses a short camera-snap jumpscare when spotted, escalating into a chase.
+	#Range: 0.0 ~ 1.0
+	scare_chance = 0.12
+	#Chance that a completed door encounter quietly leaves instead of escalating.
+	#Range: 0.0 ~ 1.0
+	leave_chance = 0.28
+	#Maximum lifetime of a distant watcher before it disappears.
+	#Range: 100 ~ 24000
+	watching_lifetime_ticks = 600
+	#Time before a door-knocking encounter chooses an outcome. 90 ticks is 4.5 seconds.
+	#Range: 40 ~ 100
+	knocking_resolution_ticks = 100
+	#Maximum time a silent stalker can wait at the door before leaving.
+	#Range: 80 ~ 240
+	knocking_timeout_ticks = 240
+
+[encounter_timing]
+	#Hiding preparation duration in ticks; 1200 ticks = 60 seconds.
+	#Range: 100 ~ 12000
+	instability_prep_ticks = 1200
+	#Hiding/search encounter duration in ticks; 1200 ticks = 60 seconds.
+	#Range: 100 ~ 12000
+	instability_hunt_ticks = 1200
+	#Time spent in unsafe darkness before the fatal capture scene; 160 ticks = 8 seconds.
+	#Range: 40 ~ 1200
+	darkness_capture_ticks = 160
+
+[other_mobs]
+	#Movement speed for Corrupted MOS.
+	#Range: 0.1 ~ 2.0
+	corrupted_mos_speed = 0.78
+	#Ticks between blocks broken by Corrupted MOS. Lower is faster; default 10 = 2 blocks/sec.
+	#Range: 1 ~ 100
+	corrupted_mos_break_interval_ticks = 10
+	#Movement speed for Corrupted Villagers.
+	#Range: 0.1 ~ 1.2
+	corrupted_villager_speed = 0.42
+	#Movement speed for the Memory House seekers.
+	#Range: 0.1 ~ 2.0
+	memory_seeker_speed = 0.82
+
+[observer_boss]
+	#Start the Observer boss encounter after the Ender Dragon's complete death sequence.
+	enabled = true
+	#Boss health for each of the three health segments.
+	#Range: 50 ~ 2000
+	health_per_phase = 200
+	#Delay after the dragon's death event. 240 ticks allows the vanilla death sequence to finish, then waits roughly two more seconds.
+	#Range: 40 ~ 600
+	cutscene_delay_ticks = 240
+	#Number of crystal-topped obelisks in phase one.
+	#Range: 3 ~ 12
+	obelisk_count = 6
+	#Ticks between phase-one obelisk laser attacks.
+	#Range: 20 ~ 400
+	laser_interval_ticks = 78
+	#Damage to the Observer each time the phase-two focus crystal is struck while the field is down.
+	#Range: 5.0 ~ 200.0
+	phase_two_focus_hit_damage = 28.0
+	#Minimum damage dealt to the Observer by a reflected laser.
+	#Range: 1 ~ 200
+	laser_damage_min = 25
+	#Maximum damage dealt to the Observer by a reflected laser.
+	#Range: 1 ~ 200
+	laser_damage_max = 50
+	#Observer clones spawned whenever the phase-two focus crystal is struck.
+	#Range: 1 ~ 20
+	phase_two_minions = 4
+	#Ticks the phase-two power field stays active while the spawned Observer clones are fought.
+	#Range: 40 ~ 1200
+	phase_two_shield_ticks = 160
+	#Duration of the red ESCAPE/enchantment-text screen on the player's first story-qualified End arrival.
+	#Range: 20 ~ 600
+	escape_overlay_ticks = 120
+

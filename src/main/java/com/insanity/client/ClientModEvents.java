@@ -1,5 +1,6 @@
-
 package com.insanity.client;
+
+
 
 import com.insanity.Insanity;
 import com.insanity.entity.ModEntities;
@@ -17,3 +18,4 @@ public static void registerRenderers(EntityRenderersEvent.RegisterRenderers even
     event.registerEntityRenderer(ModEntities.CAN_YOU_SEE_ME.get(), CanYouSeeMeRenderer::new);
 }
 }
+ 

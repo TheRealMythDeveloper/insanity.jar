@@ -2,6 +2,7 @@
 package com.insanity.entity;
 
 import com.insanity.Insanity;
+
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -9,7 +10,6 @@ import net.minecraftforge.fml.common.Mod;
         modid = Insanity.MOD_ID,
         bus= Mod.EventBusSubscriber.Bus.MOD
     )
-public class ModEntityAttributes {
    
     public class ModEntityAttributes {
         @SubscribeEvent 

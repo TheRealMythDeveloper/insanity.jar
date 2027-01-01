@@ -24,11 +24,11 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.BlockPos;
 
 public class CanYouSeeMe extends PathfinderMob {
-    private static final EntityDataAccessor<Boolean> ACTIVATED = SynchedEntityData.defineID(CanYouSeeMe.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> ACTIVATED = SynchedEntityData.defineId(CanYouSeeMe.class, EntityDataSerializers.BOOLEAN);
     private static final double LOOK_RANGE = 32.0D;
     private static final double CHASE_SPEED = 1.6D;
     private static final double ATTACK_RANGE = 1.5D;
-    private transient com.insanity.client.Insanity musicSound;
+   
     private int activeTicks = 0;
     private static final int MAX_ACTIVE_TICKS = 20*30;
     private Player targetPlayer;
@@ -100,7 +100,7 @@ public class CanYouSeeMe extends PathfinderMob {
                 return;
             }
             stepsLeft =10;
-            stepsDelay = 0;
+            stepDelay = 0;
             //non constant stuff.
             stompCooldown = 100+ level().random.nextInt(81);
             return;
@@ -117,7 +117,7 @@ public class CanYouSeeMe extends PathfinderMob {
         } else {
             stepSound = net.minecraft.sounds.SoundEvents.STONE_STEP;
         }
-        level().playSound(null, blockPosition(), stepSound, SoundSource.HOSTILE, 1.7f, 0.55 + level().random.nextFloat()*0.08f);
+        level().playSound(null, blockPosition(), stepSound, SoundSource.HOSTILE, 1.7f,(float)(0.55 + level().random.nextFloat() * 0.08f);
         stepsLeft--;
         stepDelay = 9+ level().random.nextInt(4);
     }
