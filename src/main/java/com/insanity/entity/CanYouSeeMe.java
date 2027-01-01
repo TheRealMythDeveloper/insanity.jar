@@ -28,7 +28,7 @@ public class CanYouSeeMe extends PathfinderMob {
     private static final double LOOK_RANGE = 32.0D;
     private static final double CHASE_SPEED = 1.6D;
     private static final double ATTACK_RANGE = 1.5D;
-    private transient com.insanity.client.CanYouSeeMeMusicSound musicSound;
+    private transient com.insanity.client.Insanity musicSound;
     private int activeTicks = 0;
     private static final int MAX_ACTIVE_TICKS = 20*30;
     private Player targetPlayer;
