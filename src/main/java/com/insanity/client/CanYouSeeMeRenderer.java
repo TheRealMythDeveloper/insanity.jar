@@ -19,5 +19,6 @@ private static final ResourceLocation TEXTURE = new ResourceLocation("insanity",
     public ResourceLocation getTextureLocation(CanYouSeeMe entity) {
         return TEXTURE;
     }
-    
+      
 }
+ 
