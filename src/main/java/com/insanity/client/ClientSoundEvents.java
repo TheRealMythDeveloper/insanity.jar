@@ -35,14 +35,15 @@ public static void onClientTick(TickEvent.ClientTickEvent event) {
     } 
     for (Entity entity : minecraft.level.entitiesForRendering()) {
         if(entity instanceof CanYouSeeMe creature && creature.isActivated()) { 
+            System.out.println("[Dev] activated");
             UUID id = creature.getUUID();
             if (!ACTIVE_SOUNDS.containsKey(id)) {
                 CorruptedLoopSound sound = new CorruptedLoopSound(ModSounds.CORRUPTED_AUDIO.get(), creature);
                 ACTIVE_SOUNDS.put(id,sound);
-                minecraft.getSoundManager().play(sound);
-            }
+                minecraft.getSoundManager().play(sound); 
+            } 
         }
-    }
+    } 
     Iterator<Map.Entry<UUID, CorruptedLoopSound>> iterator = ACTIVE_SOUNDS.entrySet().iterator();
     while (iterator.hasNext()) {
         CorruptedLoopSound sound = iterator.next().getValue();
