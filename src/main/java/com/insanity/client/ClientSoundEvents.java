@@ -40,6 +40,7 @@ public static void onClientTick(TickEvent.ClientTickEvent event) {
             if (!ACTIVE_SOUNDS.containsKey(id)) {
                 CorruptedLoopSound sound = new CorruptedLoopSound(ModSounds.CORRUPTED_AUDIO.get(), creature);
                 ACTIVE_SOUNDS.put(id,sound);
+                System.out.println("[INSANITY] Attempting to play corrupted audio!");
                 minecraft.getSoundManager().play(sound); 
             } 
         }
