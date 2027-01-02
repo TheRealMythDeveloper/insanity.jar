@@ -14,4 +14,4 @@ import net.minecraftforge.registries.RegistryObject;
 public class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Insanity.MOD_ID);
     public static final RegistryObject<SoundEvent> CORRUPTED_AUDIO = SOUNDS.register("corrupted_audio", () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Insanity.MOD_ID,"corrupted_audio")));
-}
+}    

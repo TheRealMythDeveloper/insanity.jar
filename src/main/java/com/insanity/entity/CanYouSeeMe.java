@@ -39,7 +39,7 @@ public class CanYouSeeMe extends PathfinderMob {
 
     // Active spawning and attention drawing
     private boolean doorwayBehavior = false;
-    public CanYouSeeMe( EntityType<? extends PathfinderMob> entityType, Level level) {
+    public CanYouSeeMe( EntityType<? extends CanYouSeeMe> entityType, Level level) {
         super(entityType, level);
     }
     public static AttributeSupplier.Builder createAttributes() {
@@ -50,7 +50,7 @@ public class CanYouSeeMe extends PathfinderMob {
     }
     @Override 
     protected  void defineSynchedData() {
-        super.defineSynchedData();
+        super.defineSynchedData(); 
         entityData.define(ACTIVATED, false);
     }
     @Override
@@ -116,8 +116,8 @@ public class CanYouSeeMe extends PathfinderMob {
         net.minecraft.sounds.SoundEvent stepSound;
         if (level().getBlockState(groundPos).is(Blocks.DIRT) || level().getBlockState(groundPos).is(Blocks.GRASS_BLOCK)|| level().getBlockState(groundPos).is(Blocks.GRASS)) {
             stepSound= net.minecraft.sounds.SoundEvents.GRASS_STEP;
-
-        } else {
+ 
+        } else {      
             stepSound = net.minecraft.sounds.SoundEvents.STONE_STEP;
         }
         level().playSound(null, blockPosition(), stepSound, SoundSource.HOSTILE, 1.7f,(float)(0.55 + level().random.nextFloat() * 0.08f));
@@ -218,6 +218,21 @@ public class CanYouSeeMe extends PathfinderMob {
             }
         }
     }
+
+public static boolean checkSpawnRules(
+    EntityType<CanYouSeeMe> entityType,
+    net.minecraft.world.level.ServerLevelAccessor level,
+    net.minecraft.world.entity.MobSpawnType spawnType,
+    BlockPos pos,
+    net.minecraft.util.RandomSource random
+) {
+    long time = level.getLevel().getDayTime() % 24000L;
+
+    return time >= 13000L
+        && time < 23000L
+        && Mob.checkMobSpawnRules(entityType, level, spawnType, pos, random);
+}
+
     private void dissapear() {
         if(!isRemoved()) { 
             entityData.set(ACTIVATED, false); 
