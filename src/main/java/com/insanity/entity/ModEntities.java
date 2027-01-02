@@ -1,6 +1,7 @@
 package com.insanity.entity;
 
 
+
 import com.insanity.Insanity;
 
 import net.minecraft.world.entity.EntityType;

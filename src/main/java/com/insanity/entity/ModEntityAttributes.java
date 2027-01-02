@@ -17,4 +17,5 @@ import net.minecraftforge.fml.common.Mod;
             event.put(ModEntities.CAN_YOU_SEE_ME.get(), CanYouSeeMe.createAttributes().build());
         }
     }
-}
+
+ 

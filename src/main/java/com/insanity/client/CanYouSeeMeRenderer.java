@@ -10,8 +10,8 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
 public class CanYouSeeMeRenderer extends MobRenderer<CanYouSeeMe, HumanoidModel<CanYouSeeMe>>{ 
-    private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/entity/zombie/zombie.png");
-    //placeholder ^
+private static final ResourceLocation TEXTURE = new ResourceLocation("insanity", "textures/entity/can_you_see_me.png");    
+//EHHEEEE
     public CanYouSeeMeRenderer(EntityRendererProvider.Context context) {
         super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.5F);
     }

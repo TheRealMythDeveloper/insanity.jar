@@ -22,6 +22,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.BlockPos;
+import com.insanity.Insanity;
+import com.insanity.entity.ModBlocks;
+import com.insanity.entity.ModSounds;
 
 public class CanYouSeeMe extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> ACTIVATED = SynchedEntityData.defineId(CanYouSeeMe.class, EntityDataSerializers.BOOLEAN);
@@ -117,7 +120,7 @@ public class CanYouSeeMe extends PathfinderMob {
         } else {
             stepSound = net.minecraft.sounds.SoundEvents.STONE_STEP;
         }
-        level().playSound(null, blockPosition(), stepSound, SoundSource.HOSTILE, 1.7f,(float)(0.55 + level().random.nextFloat() * 0.08f);
+        level().playSound(null, blockPosition(), stepSound, SoundSource.HOSTILE, 1.7f,(float)(0.55 + level().random.nextFloat() * 0.08f));
         stepsLeft--;
         stepDelay = 9+ level().random.nextInt(4);
     }
