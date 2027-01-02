@@ -71,7 +71,7 @@ private static class CorruptedLoopSound extends AbstractTickableSoundInstance //
         this.creature = creature;
         this.looping = true;
         this.delay = 0;  
-        this.volume = 1.3f;
+        this.volume = 5f;
         this.pitch = 1.0f; 
     }
     @Override  
